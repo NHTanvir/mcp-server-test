@@ -26,7 +26,8 @@ def call(params):
         raise ValueError(f"unknown tool {name}")
     if not BROKEN and not all(isinstance(arguments.get(key), (int, float)) for key in "ab"):
         return {"content": [{"type": "text", "text": "a and b must be numbers"}], "isError": True}
-    return {"content": [{"type": "text", "text": str(arguments.get("a"))}]}
+    total = sum(value for value in arguments.values() if isinstance(value, (int, float)))
+    return {"content": [{"type": "text", "text": str(total)}]}
 
 
 if BROKEN:
